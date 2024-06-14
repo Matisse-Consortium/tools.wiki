@@ -10,7 +10,7 @@ To use the main version of the python scripts, you can use pip.
 
 `pip install --user https://gitlab.oca.eu/MATISSE/tools/-/archive/master/tools-master.tar`
 
-## Installing directly from the git repository (dangerous!)
+### Installing directly from the git repository (dangerous!)
 
 Download source code with git
 
