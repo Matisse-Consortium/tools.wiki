@@ -33,17 +33,17 @@ Write how to do it
 0. Unzip the file with `tar -xvf matisse-1.x.x.tar.gz`
 1. cd into the new directory
 2. Run `./configure`<br>
-    a. If this is in a non-standard path, use `--prefix=/path/to/installation/location`<br>
-    b. If your libraries (e.g., ERFA or CPL) are in non-standard locations, use `--with-erfa=/path/to/erfa`, etc. found in `--help`
+    1. If this is in a non-standard path, use `--prefix=/path/to/installation/location`<br>
+    2. If your libraries (e.g., ERFA or CPL) are in non-standard locations, use `--with-erfa=/path/to/erfa`, etc. found in `--help`
 3. Run `make PREFIX=/path/to/installation/location/<br>`
-    a. I had to add the directory with ERFA to my CPATH before this step
+    1. I had to add the directory with ERFA to my CPATH before this step
 4. Run `make install PREFIX=/path/to/installation/location`
 
 ### Now we have to link this to esorex
 
 5. The default esorex settings are in `/path/to/esorex/etc/esorex.rc`. The relevant setting to change is on line 125, e.g.
 `esorex.caller.recipe-dir=/path/to/above/installation/location`. Ensure that the `lib` directory with the compiled recipes is in pathed directory <br>
-    a. Alternatively, run `esorex --create-config` and change the above setting in `~/.esorex/esorex.rc`
+    1. Alternatively, run `esorex --create-config` and change the above setting in `~/.esorex/esorex.rc`
 6. Check that everything is working with `esorex --recipes`. If recipes are doubled up, the old recipes are likely included in the recipe-dir path `--` this is trivial to fix by moving the old recipe directory out of the path.
 7. Enjoy
 
