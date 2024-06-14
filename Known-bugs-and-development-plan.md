@@ -1,4 +1,4 @@
-** Maybe for the future move this to an issue **
+**Maybe for the future move this to an issue**
 
 # Planned improvements
 
