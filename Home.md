@@ -1,4 +1,4 @@
-# [MATISSE](http://www.eso.org/sci/facilities/paranal/instruments/matisse.html.html) tools
+# [MATISSE](http://www.eso.org/sci/facilities/paranal/instruments/matisse.html.html) Tools
 
 ## You are on the MATISSE tools distribution page.
 The MATISSE tools are an addition to the standard data reduction software [that is distributed separately by ESO](http://www.eso.org/sci/software/pipelines/matisse/matisse-pipe-recipes.html) to make it easier to use. These scripts were developped for the MATISSE commissionning to ease the reduction of [MATISSE data](https://www.eso.org/public/news/eso1808/), and may be of some use for general users. However, please note that they should be used at your own risks!
