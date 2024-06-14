@@ -1,3 +1,5 @@
+** Maybe for the future move this to an issue **
+
 # Planned improvements
 
 * Update the code to make it easier to maintain in the future
