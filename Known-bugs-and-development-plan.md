@@ -6,12 +6,12 @@
 * Improve data flagging
 * Add calibration of differential visibilities and coherent visibilities
 
-## Known issues
+# Known issues
 
 - [ ] Chopping problem, affecting ~15% of raw MATISSE data
 - [x] Low flux issue fixed in July 2019, was an issue with handling interpolation in photometric channels
 
-## Observables knowhow
+# Observables knowhow
 
 * Squared visibilities Status: should be mostly OK for bright targets. Still some issues with faint targets
 * Closure phases Status: works perfectly. Shows small biases close to 1-2 degrees.
