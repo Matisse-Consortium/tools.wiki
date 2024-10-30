@@ -1,9 +1,9 @@
-# Using the pipeline with the MATISSE tools python scripts
+# MATISSE data reduction cookbook with the python scripts
 ## Raw files organization tools
 
 MATISSE raw files are distributed with names sorted in chronological order. Not very easy to keep track of what's going on in the data!
 
-To ease the use of MATISSE data, we've set up a series of little scripts that could make life easier to the end user. A non-exhausive list is given here:
+To ease the use of MATISSE data, we've set up a series of little scripts that could make life easier to the end user. A non-exhaustive list is given here:
 
 * Wanna know what star was observed during that given night full of files? --> `mat_listStars.py`
 * Wanna list detector integration times associated with each raw file in a night (useful if you are missing a set of bias files)? --> `mat_listDITs.py`
