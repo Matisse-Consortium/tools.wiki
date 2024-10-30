@@ -22,10 +22,9 @@ To ease the use of MATISSE data, we've set up a series of little scripts that co
 
 ## Data reduction
 
-The automatic pipeline scripts allows you to cycle the esorex recipes on all the raw data files contained in a directory.
+The automatic pipeline script allows you to cycle the MATISSE pipeline recipes on all the raw data files contained in your raw data directory.
 
-**It is highly advised to reduce LM bands and N band separately, by using the `--skipN` and `--skipL` options, respectively**
-
+### Data reduction with raw calibration maps
 To use it, cd to the directory you wish to reduce your data, then type `mat_autoPipeline.py <your raw data directory>`
 
 The script will create a Iter1 subdirectory where all the reduction block are processed. Since the result may be a bit messy, we also provide a function which groups all the final products (the oifits files) into a single directory.
