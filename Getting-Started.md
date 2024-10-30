@@ -1,5 +1,13 @@
 # MATISSE data reduction cookbook with the python scripts
-## Raw files organization tools
+## Description of each routine (with the available options)
+
+* to display the man page of a routine, type: `mat_***.py --h` in a terminal.
+
+## Getting the raw data
+
+* from the ESO archive: download your raw data + raw or processed calibration maps.
+* Save them in the same directory
+* unzip them  
 
 MATISSE raw files are distributed with names sorted in chronological order. Not very easy to keep track of what's going on in the data!
 
@@ -11,7 +19,7 @@ To ease the use of MATISSE data, we've set up a series of little scripts that co
 * Wanna browse through MATISSE files with pretty colors? --> `mat_fileDialog.py`
 * Wanna have files organized by templates (telescope pointings) and have a click and point interface? --> `mat_logger.py`
 
-## Data reduction and calibration
+## Data reduction
 
 The automatic pipeline scripts allows you to cycle the esorex recipes on all the raw data files contained in a directory.
 
