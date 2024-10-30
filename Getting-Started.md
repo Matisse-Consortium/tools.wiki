@@ -25,15 +25,54 @@ To ease the use of MATISSE data, we've set up a series of little scripts that co
 The automatic pipeline script allows you to cycle the MATISSE pipeline recipes on all the raw data files contained in your raw data directory.
 
 ### Data reduction with raw calibration maps
-To use it, cd to the directory you wish to reduce your data, then type `mat_autoPipeline.py <your raw data directory>`
+* create a directory where you wish to reduce your raw data, and `cd` to that directory
+* run `mat_autoPipeline.py <your raw data directory>` with the option --maxIter=4 (plus any other needed options).
+* The script will create Iter3 and Iter4 subdirectories where all the reduction blocks are processed. 
+* In the reduced data directory, run `mat_tidyUpOifits.py Iter3/` for the N-band data and `mat_tidyUpOifits.py Iter4/` for the LM-band data. The reduced oifits files will then be stored in Iter3_OIFITS (4 oifits files) for the N-band and in Iter4_OIFITS (6 oifits files) for the LM-band.
 
-The script will create a Iter1 subdirectory where all the reduction block are processed. Since the result may be a bit messy, we also provide a function which groups all the final products (the oifits files) into a single directory.
+### Data reduction with processed calibration maps
+* create a directory where you wish to reduce your raw data, and `cd` to that directory
+* run `mat_autoPipeline.py <your raw data directory>` (plus any other needed options).
+* The script will create a Iter1 subdirectory where all the reduction blocks are processed.
+* in the reduced data directory, run `mat_tidyUpOifits.py Iter1/`. The reduced oifits files will then be stored in Iter1_OIFITS (4 oifits files in N-band and 6 oifits files in LM-band).
 
-`mat_tidyup_oifits.py <your processed data directory>` will create a _OIFITS directory and put all the oifits files that were produced by the pipeline in it.
+### Data reduction in correlated flux mode
+If you just want to produce correlated fluxes (instead of visibilities) and phases from your raw data:
+* run mat_autoPipeline with corrFlux=TRUE added to the `--paramL` and/or `--paramN` keywords, depending on whether you want to apply it to one or both bands.
 
-`mat_tidyupCalibMap.py` --> group calibration maps in a single directory
+## Checking and visualizing the reduced data
+After reducing your data, a good practice is to check their overall quality over the full observations sequence. For that you can do the following:  
+* run `mat_showTransFunc.py ./` in Iter1_OIFITS (or Iter3_OIFITS and Iter4_OIFITS) to display the raw visibilities of the science along with the interferometric transfer function of the calibrators over the night.  
+* run `mat_showUV.py ./` in Iter1_OIFITS (or Iter3_OIFITS and Iter4_OIFITS) to display the (u,v) coverage of each observation.
 
-Finally, the `mat_autoCalib.py <your oifits directory>` command will create a CALIBRATED directory where all the calibrated files will be placed.
+## Data calibration
+
+### Interferometric calibration
+After reducing your data you will need to calibrate the interferometric observables (visibilities and phases). For that:
+* run `mat_autoCalib.py Iter1_OIFITS/`
+* the directory Iter1_OIFITS_CALIBRATED will be created with 6 calibrated oifits files in LM-band and 4 calibrated oifits in N-band. 
+
+### Total flux calibration
+If you reduced your data in visibility mode (default mode), an OI_FLUX extension should be present in your reduced oifits files. To calibrate the total flux of your science target in Jansky:
+* copy the oifits files of the calibrator in Iter1_OIFITS_CALIBRATED
+* run `mat_fluxCal.py` in Iter1_OIFITS_CALIBRATED/ with the option –mode=’flux’ (in addition to the other required arguments).
+- the total flux-calibrated oifits files (in OI_FLUX) are stored in a calflux directory 
+
+### Correlated flux calibration
+If you reduced your data in corrFlux mode, only correlated fluxes and phases (closure phases and differential phases) were produced and stored in your reduced oifits files. If you want to calibrate your correlated fluxes in Jansky:
+* run `mat_fluxCal.py` in Iter1_OIFITS/ with the option --mode=’corrflux’ (in addition to the other required arguments).
+* the correlated flux-calibrated oifits files (the calibrated correlated fluxes are stored in the visamp column of the OI_VIS extension) are stored in a newly created calcorrflux directory.
+
+## Final merging of the data
+A typical MATISSE observing sequence is composed of several exposures, corresponding to the different calibrated oifits files stored in the Iter1_OIFITS_CALIBRATED. Before merging them, we strongly recommend to check that the observables (visibilities, closure phases, differential phases) produced from each exposure are consistent between each other. If so, the merging can then be done:
+* `run mat_merge_allOiFits.py ./` in Iter1_OIFITS_CALIBRATED, 
+or
+* `run mat_merge_allOiFits.py ./` in Iter1_OIFITS_CALIBRATED/calflux
+or
+* `run mat_merge_allOiFits.py ./` in Iter1_OIFITS/calcorrflux
+* Two merged files will be created in LM-band (non-chopped data and chopped data) and one in N-band and will be stored in a MERGED directory.
+
+## Typical example
 
 Typical example command to run the automatic pipeline in the background with the `nohup` command (to reduce a full night takes several hours), keep track of the command executed with a script, save output to a log, and send an email when the job is finished:
 
@@ -47,10 +86,5 @@ chmod +x run_$date.sh;
 nohup ./run_$date.sh > run_$date.log &
 ```
 
-Vizualisation tools
 
-* `mat_showOiData.py` --> shows a synthetic sheet for each oifits file
-* `mat_showOiFreq.py` --> shows visibilities and closure phases as a function of spatial frequencies
-* `mat_showTransFunc.py` --> Displays the transfer function of a night
-* `mat_showUV.py` --> Displays the (u,v) coverage of each star for a given set of files in a directory
-* `mat_evalUV.py` --> Tentative plot of how good or bad your (u,v) plane is for imaging
+
