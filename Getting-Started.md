@@ -1,5 +1,5 @@
 # Using the pipeline with the MATISSE tools python scripts
-## Files organization tools
+## Raw files organization tools
 
 MATISSE raw files are distributed with names sorted in chronological order. Not very easy to keep track of what's going on in the data!
 
@@ -11,7 +11,7 @@ To ease the use of MATISSE data, we've set up a series of little scripts that co
 * Wanna browse through MATISSE files with pretty colors? --> `mat_fileDialog.py`
 * Wanna have files organized by templates (telescope pointings) and have a click and point interface? --> `mat_logger.py`
 
-## Automatic pipeline
+## Data reduction and calibration
 
 The automatic pipeline scripts allows you to cycle the esorex recipes on all the raw data files contained in a directory.
 
@@ -19,7 +19,7 @@ The automatic pipeline scripts allows you to cycle the esorex recipes on all the
 
 To use it, cd to the directory you wish to reduce your data, then type `mat_autoPipeline.py <your raw data directory>`
 
-The script will create a Iter1 subdirectory where all the reduction bloack are processed. Since the result may be a bit messy, we also provide a function which groups all the final products (the oifits files) into a single directory.
+The script will create a Iter1 subdirectory where all the reduction block are processed. Since the result may be a bit messy, we also provide a function which groups all the final products (the oifits files) into a single directory.
 
 `mat_tidyup_oifits.py <your processed data directory>` will create a _OIFITS directory and put all the oifits files that were produced by the pipeline in it.
 
