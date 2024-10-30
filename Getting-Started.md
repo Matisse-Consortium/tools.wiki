@@ -6,8 +6,8 @@ MATISSE raw files are distributed with names sorted in chronological order. Not 
 To ease the use of MATISSE data, we've set up a series of little scripts that could make life easier to the end user. A non-exhausive list is given here:
 
 * Wanna know what star was observed during that given night full of files? --> `mat_listStars.py`
-* Wanna list exposure times in a night (useful if you are missing a set of bias files)? --> `mat_listDITs.py`
-* Wanna change that neat scienc star that was mistakenly tagged as "calibraotr" by the observer? --> `mat_changeCal2Sci.py`
+* Wanna list detector integration times associated with each raw file in a night (useful if you are missing a set of bias files)? --> `mat_listDITs.py`
+* Wanna change that neat science star that was mistakenly tagged as "calibrator" by the observer? --> `mat_changeCal2Sci.py`
 * Wanna browse through MATISSE files with pretty colors? --> `mat_fileDialog.py`
 * Wanna have files organized by templates (telescope pointings) and have a click and point interface? --> `mat_logger.py`
 
@@ -15,7 +15,7 @@ To ease the use of MATISSE data, we've set up a series of little scripts that co
 
 The automatic pipeline scripts allows you to cycle the esorex recipes on all the raw data files contained in a directory.
 
-**It is highly advised to reduce separately LM bands and N band separately, by using the `--skipN` and `--skipL` options, respectively**
+**It is highly advised to reduce LM bands and N band separately, by using the `--skipN` and `--skipL` options, respectively**
 
 To use it, cd to the directory you wish to reduce your data, then type `mat_autoPipeline.py <your raw data directory>`
 
