@@ -1,5 +1,6 @@
 # MATISSE data reduction cookbook with the python scripts
-## Description of each routine (with the available options)
+
+## Description of each routine
 
 * to display the man page of a routine, type: `mat_***.py --h` in a terminal.
 
