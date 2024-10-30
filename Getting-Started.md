@@ -4,7 +4,7 @@
 
 * to display the man page of a routine, type: `mat_***.py --h` in a terminal.
 
-## Getting the raw data
+## Getting and checking the raw data
 
 * from the ESO archive: download your raw data + raw or processed calibration maps.
 * Save them in the same directory
