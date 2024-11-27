@@ -12,7 +12,9 @@ These tools are composed of:
 These scripts are meant to reduce and visualize data from [MATISSE](http://www.eso.org/sci/facilities/paranal/instruments/matisse.html).
 
 ### Quick install:
-`pip install git+https://github.com/Matisse-Consortium/tools.git`
+```bash
+pip install git+https://github.com/Matisse-Consortium/tools.git
+```
 
 You may encounter missing libraries, so you may want to type also the command `pip install tqdm colorama` additionally.
 
