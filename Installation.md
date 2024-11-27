@@ -22,8 +22,6 @@ cd tools
 pip install .
 ```
 
-Set the directory of python files with `export PATH=$PATH:`
-
 ## Getting the IRBIS scripts
 
 _Section in progress_
