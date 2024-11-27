@@ -10,7 +10,7 @@ To use the main version of the python scripts, you can use pip.
 
 `pip install git+https://github.com/Matisse-Consortium/tools.git`
 
-### Installing directly from the git repository (dangerous!)
+### Installing directly from the git repository
 
 Download source code with git
 
