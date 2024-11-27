@@ -8,15 +8,11 @@ The python scripts and IRBIS interface absolutely need the MATISSE pipeline to b
 
 To use the main version of the python scripts, you can use pip.
 
-`pip install --user https://gitlab.oca.eu/MATISSE/tools/-/archive/master/tools-master.tar`
+`pip install git+https://github.com/Matisse-Consortium/tools.git`
 
 ### Installing directly from the git repository (dangerous!)
 
 Download source code with git
-
-`pip install git+https://github.com/Matisse-Consortium/tools.git`
-
-or
 
 `git clone git@github.com:Matisse-Consortium/tools.git`
 
