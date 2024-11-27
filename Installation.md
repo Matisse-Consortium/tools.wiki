@@ -18,7 +18,7 @@ Download source code with git
 
 or
 
-`$ git clone git@github.com:Matisse-Consortium/tools.git`
+`git clone git@github.com:Matisse-Consortium/tools.git`
 
 Set the directory of python files with `export PATH=$PATH:`
 
