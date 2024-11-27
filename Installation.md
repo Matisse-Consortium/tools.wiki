@@ -1,6 +1,6 @@
 # Installing the pipeline
 
-The python scripts and IRBIS interface absolutely need the MATISSE pipeline to be installed. You must refer to the [installation manual](http://www.eso.org/sci/software/pipelines/matisse/matisse-pipe-recipes.html) of the pipeline to get it installed prior to anything else. You may also refer to the [alternative installation](https://gitlab.oca.eu/MATISSE/tools/wikis/alternative-installation-of-MATISSE-pipeline) from a tar.gz file method by J. Isbell.
+The python scripts and IRBIS interface absolutely need the MATISSE pipeline to be installed. You must refer to the [installation manual](http://www.eso.org/sci/software/pipelines/matisse/matisse-pipe-recipes.html) of the pipeline to get it installed prior to anything else. You may also refer to the [alternative installation](#alternative-installation) from a tar.gz file method by J. Isbell.
 
 ## Getting the python scripts
 
@@ -28,7 +28,7 @@ Set the directory of python files with `export PATH=$PATH:`
 
 _Section in progress_
 
-# Alternative Installation of MATISSE pipeline
+# Alternative Installation
 
 **Follow these instructions to install an updated recipe from a `matisse-x.x.x.tar.gz` file.**
 
