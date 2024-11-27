@@ -14,7 +14,9 @@ To use the main version of the python scripts, you can use pip.
 
 Download source code with git
 
-`$ git clone git@gitlab.oca.eu:MATISSE/tools.git`
+`pip install git+https://github.com/Matisse-Consortium/tools.git`
+or
+`$ git clone git@github.com:Matisse-Consortium/tools.git`
 
 Set the directory of python files with `export PATH=$PATH:`
 
