@@ -28,7 +28,7 @@ Set the directory of python files with `export PATH=$PATH:`
 
 _Section in progress_
 
-# Alternative Installation
+# Alternative Installation (Manual)
 
 **Follow these instructions to install an updated recipe from a `matisse-x.x.x.tar.gz` file.**
 
