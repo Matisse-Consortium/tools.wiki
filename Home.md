@@ -26,7 +26,7 @@ You may encounter missing libraries, so you may want to type also the command `p
 
 ### More info
 
-* Installation instructions are given [here]().
+* Installation instructions are given [here](https://github.com/Matisse-Consortium/tools/wiki/Installation).
 
 
 ## IRBIS interface
