@@ -30,7 +30,7 @@ You may encounter missing libraries, so you may want to type also the command `p
 
 
 ## IRBIS interface
-An IRBIS interface has been developed by K.-H. Hofmann as a set of shell scripts, in order to make it easy to use.
+An IRBIS interface has been developed by K. H. Hofmann as a set of shell scripts, in order to make it easy to use.
 
 ## Development status
 The development status of the pipeline (including the ESO version of the code) is ongoing.
