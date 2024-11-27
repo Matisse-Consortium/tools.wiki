@@ -18,11 +18,9 @@ Download source code with git
 
 Set the directory of python files with `export PATH=$PATH:`
 
-example: `export PATH=$PATH:/data/Tools/mat_tools`
-
 ## Getting the IRBIS scripts
 
-Write how to do it
+_Section in progress_
 
 # Alternative Installation of MATISSE pipeline
 
