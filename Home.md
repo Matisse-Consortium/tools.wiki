@@ -12,11 +12,9 @@ shell scripts as a wrapper for the IRBIS image reconstruction software
 These scripts are meant to reduce and visualize data from [MATISSE](http://www.eso.org/sci/facilities/paranal/instruments/matisse.html).
 
 ### Quick install:
-1. `pip install --user https://gitlab.oca.eu/MATISSE/tools/-/archive/master/tools-<version>.tar` <br> `<version>` can be `master` or `0.1`. You would then type
-2. `pip install --user https://gitlab.oca.eu/MATISSE/tools/-/archive/master/tools-0.1.tar`
-or <br> `pip install --user https://gitlab.oca.eu/MATISSE/tools/-/archive/master/tools-master.tar`
+`pip install git+https://github.com/Matisse-Consortium/tools.git`
 
-You may encounter missing libraries, so you may want to type also the command `pip install --user tqdm colorama` additionally.
+You may encounter missing libraries, so you may want to type also the command `pip install tqdm colorama` additionally.
 
 ### Quick use
 
