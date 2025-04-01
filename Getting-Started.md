@@ -1,4 +1,4 @@
-# MATISSE data reduction cookbook with the python scripts
+# MATISSE data reduction cookbook with the python tools
 
 ## Description of each routine
 
@@ -22,17 +22,17 @@ To ease the use of MATISSE data, we've set up a series of little scripts that co
 
 ## Data reduction
 
-The automatic pipeline script allows you to cycle the MATISSE pipeline recipes on all the raw data files contained in your raw data directory.
+The automatic pipeline script called `mat_autoPipeline.py` allows you to cycle the MATISSE pipeline recipes on all the raw data files contained in your raw data directory. A list of the keywords available with `mat_autoPipeline.py` can be displayed by typing `mat_autoPipeline.py --h`.
 
 ### Data reduction with raw calibration maps
 * create a directory where you wish to reduce your raw data, and `cd` to that directory
-* run `mat_autoPipeline.py <your raw data directory>` with the option --maxIter=4 (plus any other needed options).
+* run `mat_autoPipeline.py <your raw data directory> --dirCalib=<your raw data directory> --maxIter=4` (plus any other needed keyword).
 * The script will create Iter3 and Iter4 subdirectories where all the reduction blocks are processed. 
 * In the reduced data directory, run `mat_tidyUpOifits.py Iter3/` for the N-band data and `mat_tidyUpOifits.py Iter4/` for the LM-band data. The reduced oifits files will then be stored in Iter3_OIFITS (4 oifits files) for the N-band and in Iter4_OIFITS (6 oifits files) for the LM-band.
 
 ### Data reduction with processed calibration maps
 * create a directory where you wish to reduce your raw data, and `cd` to that directory
-* run `mat_autoPipeline.py <your raw data directory>` (plus any other needed options).
+* run `mat_autoPipeline.py <your raw data directory> --dirCalib=<your raw data directory>` (plus any other needed keyword).
 * The script will create a Iter1 subdirectory where all the reduction blocks are processed.
 * in the reduced data directory, run `mat_tidyUpOifits.py Iter1/`. The reduced oifits files will then be stored in Iter1_OIFITS (4 oifits files in N-band and 6 oifits files in LM-band).
 
@@ -41,7 +41,7 @@ If you just want to produce correlated fluxes (instead of visibilities) and phas
 * run mat_autoPipeline with corrFlux=TRUE added to the `--paramL` and/or `--paramN` keywords, depending on whether you want to apply it to one or both bands.
 
 ## Checking and visualizing the reduced data
-After reducing your data, a good practice is to check their overall quality over the full observations sequence. For that you can do the following:  
+After reducing your data, a good practice is to check their overall quality over the full observation sequence. For that you can do the following:  
 * run `mat_showTransFunc.py ./` in Iter1_OIFITS (or Iter3_OIFITS and Iter4_OIFITS) to display the raw visibilities of the science along with the interferometric transfer function of the calibrators over the night.  
 * run `mat_showUV.py ./` in Iter1_OIFITS (or Iter3_OIFITS and Iter4_OIFITS) to display the (u,v) coverage of each observation.
 
