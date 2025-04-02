@@ -46,28 +46,31 @@ After reducing your data, a good practice is to check their overall quality over
 * run `mat_showUV.py ./` in Iter1_OIFITS (or Iter3_OIFITS and Iter4_OIFITS) to display the (u,v) coverage of each observation.
 
 ## Data calibration
+For the following, let us assume that your reduced OIFITS files are in the Iter1_OIFITS directory.
 
-### Interferometric calibration
+### Interferometric calibration only
 After reducing your data you will need to calibrate the interferometric observables (visibilities and phases). For that:
 * run `mat_autoCalib.py Iter1_OIFITS/`
 * the directory Iter1_OIFITS_CALIBRATED will be created with 6 calibrated oifits files in LM-band and 4 calibrated oifits in N-band. 
 
-### Total flux calibration
+### Interferometric calibration (including total flux calibration)
 If you reduced your data in visibility mode (default mode), an OI_FLUX extension should be present in your reduced oifits files. To calibrate the total flux of your science target in Jansky:
-* copy the oifits files of the calibrator in Iter1_OIFITS_CALIBRATED
-* run `mat_fluxCal.py` in Iter1_OIFITS_CALIBRATED/ with the option –mode=’flux’ (in addition to the other required arguments).
-- the total flux-calibrated oifits files (in OI_FLUX) are stored in a calflux directory 
+* Run `mat_fluxCal.py` in Iter1_OIFITS/ with the option –mode=’flux’ (in addition to the other required arguments).
+* The total-flux calibrated oifits files are stored in a newly created calflux directory.
+* Copy the oifits files of the calibrator in the calflux directory
+* Run `mat_autoCalib.py calflux/`
+* The calibrated oifits files are stored in the calflux_CALIBRATED directory 
 
 ### Correlated flux calibration
 If you reduced your data in corrFlux mode, only correlated fluxes and phases (closure phases and differential phases) were produced and stored in your reduced oifits files. If you want to calibrate your correlated fluxes in Jansky:
 * run `mat_fluxCal.py` in Iter1_OIFITS/ with the option --mode=’corrflux’ (in addition to the other required arguments).
-* the correlated flux-calibrated oifits files (the calibrated correlated fluxes are stored in the visamp column of the OI_VIS extension) are stored in a newly created calcorrflux directory.
+* The correlated flux-calibrated oifits files (the calibrated correlated fluxes are stored in the visamp column of the OI_VIS extension) are stored in a newly created calcorrflux directory.
 
 ## Final merging of the data
 A typical MATISSE observing sequence is composed of several exposures, corresponding to the different calibrated oifits files stored in the Iter1_OIFITS_CALIBRATED. Before merging them, we strongly recommend to check that the observables (visibilities, closure phases, differential phases) produced from each exposure are consistent between each other. If so, the merging can then be done:
-* `run mat_merge_allOiFits.py ./` in Iter1_OIFITS_CALIBRATED, 
+* `run mat_merge_allOiFits.py ./` in Iter1_OIFITS_CALIBRATED
 or
-* `run mat_merge_allOiFits.py ./` in Iter1_OIFITS_CALIBRATED/calflux
+* `run mat_merge_allOiFits.py ./` in calflux_CALIBRATED
 or
 * `run mat_merge_allOiFits.py ./` in Iter1_OIFITS/calcorrflux
 * Two merged files will be created in LM-band (non-chopped data and chopped data) and one in N-band and will be stored in a MERGED directory.
